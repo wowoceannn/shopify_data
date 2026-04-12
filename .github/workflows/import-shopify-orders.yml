@@ -2,8 +2,8 @@ name: Shopify 自动生成订单
 
 on:
   schedule:
-    - cron: '0 10 * * *'    # 每天北京时间 16:00（UTC 8:00）
-    - cron: '0 23 * * *'   # 每天北京时间 04:00（UTC 20:00）
+    #- cron: '0 10 * * *'    # 每天北京时间 16:00（UTC 8:00）
+    #- cron: '0 23 * * *'   # 每天北京时间 04:00（UTC 20:00）
   workflow_dispatch:       # 允许你手动点击立即运行
 
 jobs:
