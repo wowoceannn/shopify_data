@@ -10,10 +10,16 @@ jobs:
   check:
     runs-on: ubuntu-latest
 
+    # 1. 在这里设置环境变量，提前加入 GitHub 要求的 Node 24 阵营，消除警告
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
     steps:
+    # 2. 升级 actions/checkout 到最新的 v4（确保完全兼容新环境）
     - name: 检出代码
       uses: actions/checkout@v4
 
+    # 3. 升级 actions/setup-python 到最新的 v5
     - name: 设置 Python 环境
       uses: actions/setup-python@v5
       with:
