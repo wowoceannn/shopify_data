@@ -1,0 +1,30 @@
+name: 12306 Ticket Monitor
+
+on:
+  schedule:
+    # 每 15 分钟执行一次
+    - cron: '*/15 * * * *'
+  workflow_dispatch: # 允许手动点击按钮触发
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+
+    - name: 设置 Python 环境
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: 安装依赖
+      run: |
+        python -m pip install --upgrade pip
+        pip install requests
+
+    - name: 运行监控脚本
+      env:
+        NTFY_URL: ${{ secrets.NTFY_URL }}
+      run: python monitor.py
