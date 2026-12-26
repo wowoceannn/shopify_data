@@ -1,31 +1,30 @@
 name: Shopify 自动生成订单
 
 on:
-  schedule:
-    #- cron: '0 10 * * *'    # 每天北京时间 16:00（UTC 8:00）
-    #- cron: '0 23 * * *'   # 每天北京时间 04:00（UTC 20:00）
-  workflow_dispatch:       # 允许你手动点击立即运行
+  workflow_dispatch:       # 目前阶段手动点击运行即可，需要定时再取消下面注释
+  # schedule:
+  #   - cron: '0 10 * * *'   # 北京时间 18:00 (UTC 10:00)
 
 jobs:
   generate-orders:
     runs-on: ubuntu-latest
-    
+    timeout-minutes: 30    # 防止触发多次限流导致无限挂起（60单正常约15分钟）
+
     steps:
       - name: 拉取代码
         uses: actions/checkout@v4
-      
+
       - name: 设置 Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      
+
       - name: 安装依赖
         run: pip install requests faker
-      
+
       - name: 运行订单生成脚本
         env:
           STORE_PREFIX: ${{ secrets.STORE_PREFIX }}
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
-          TOTAL_ORDERS: 200                  # 这里改每次跑多少单
-        run: python import_orders.py
+        run: python shopify_import_02.py
