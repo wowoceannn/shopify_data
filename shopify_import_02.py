@@ -18,7 +18,7 @@ fake = Faker('en_US')
 
 # 13-week 现金流项目参数（配合 60 分钟 timeout，夜里跑 5 次约 250 单）
 WEEKS_BACK = 16
-TOTAL_ORDERS_TO_GENERATE = 2
+TOTAL_ORDERS_TO_GENERATE = 50
 SLEEP_SECONDS = 25
 FREE_SHIPPING_THRESHOLD = 500.0  # 满 $500 包邮
 
