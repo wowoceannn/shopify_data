@@ -2,22 +2,14 @@ name: Shopify 自动生成订单
 
 on:
   workflow_dispatch:       # 保留手动触发，方便随时测试
-  schedule:
-    - cron: '10 23 * * *'  # 第1次：23:10
-      timezone: 'Asia/Shanghai'
-    - cron: '40 0 * * *'   # 第2次：00:40
-      timezone: 'Asia/Shanghai'
-    - cron: '10 2 * * *'   # 第3次：02:10
-      timezone: 'Asia/Shanghai'
-    - cron: '40 3 * * *'   # 第4次：03:40
-      timezone: 'Asia/Shanghai'
-    - cron: '10 5 * * *'   # 第5次：05:10
-      timezone: 'Asia/Shanghai'
+  #schedule:
+   # - cron: '10 23 * * *'  # 第1次：23:10
+     
 
 jobs:
   generate-orders:
     runs-on: ubuntu-latest
-    timeout-minutes: 60   # 防止触发多次限流导致无限挂起
+    timeout-minutes: 240   # 防止触发多次限流导致无限挂起
 
     steps:
       - name: 拉取代码
