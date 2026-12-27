@@ -30,18 +30,18 @@ TRAFFIC_SOURCES = [
     ("direct", "none", 0.15),
 ]
 
-# 10 个美国核心州池：(州缩写, 州全称, 典型城市, 邮编前缀, 综合销售税率, 权重)
+# 10 个美国核心州池：(州缩写, 州全称, 典型城市, 综合销售税率, 权重)
 US_STATES = [
-    ("CA", "California", "San Francisco", "941", 0.0825, 0.20),
-    ("NY", "New York", "New York", "100", 0.08875, 0.16),
-    ("TX", "Texas", "Austin", "787", 0.0825, 0.15),
-    ("FL", "Florida", "Miami", "331", 0.0600, 0.11),
-    ("WA", "Washington", "Seattle", "981", 0.0650, 0.09),
-    ("IL", "Illinois", "Chicago", "606", 0.0625, 0.08),
-    ("MA", "Massachusetts", "Boston", "021", 0.0625, 0.06),
-    ("NJ", "New Jersey", "Newark", "071", 0.06625, 0.05),
-    ("OR", "Oregon", "Portland", "972", 0.0000, 0.05),     # 免税州
-    ("DE", "Delaware", "Wilmington", "198", 0.0000, 0.05), # 免税州
+    ("CA", "California", "San Francisco", 0.0825, 0.20),
+    ("NY", "New York", "New York", 0.08875, 0.16),
+    ("TX", "Texas", "Austin", 0.0825, 0.15),
+    ("FL", "Florida", "Miami", 0.0600, 0.11),
+    ("WA", "Washington", "Seattle", 0.0650, 0.09),
+    ("IL", "Illinois", "Chicago", 0.0625, 0.08),
+    ("MA", "Massachusetts", "Boston", 0.0625, 0.06),
+    ("NJ", "New Jersey", "Newark", 0.06625, 0.05),
+    ("OR", "Oregon", "Portland", 0.0000, 0.05),     # 免税州
+    ("DE", "Delaware", "Wilmington", 0.0000, 0.05), # 免税州
 ]
 
 def get_access_token():
@@ -76,7 +76,7 @@ def get_all_variants():
         raise Exception(f"❌ 获取商品失败: {response.text}")
 
 def pick_state():
-    weights = [s[5] for s in US_STATES]
+    weights = [s[4] for s in US_STATES]
     return random.choices(US_STATES, weights=weights, k=1)[0]
 
 def generate_customer_and_address():
@@ -86,8 +86,7 @@ def generate_customer_and_address():
     clean_domain = ''.join(c for c in company.split(',')[0].split(' ')[0].lower() if c.isalnum()) or "example"
     phone = f"+1{random.randint(2000000000, 9999999999)}"
 
-    state_code, state_name, city, zip_prefix, tax_rate, _ = pick_state()
-    zip_code = f"{zip_prefix}{random.randint(10, 99)}"
+    state_code, state_name, city, tax_rate, _ = pick_state()
 
     customer = {
         "first_name": first_name,
@@ -100,13 +99,11 @@ def generate_customer_and_address():
         "first_name": first_name,
         "last_name": last_name,
         "company": company,
-        "address1": fake.street_address(),
         "city": city,
         "province": state_name,
         "province_code": state_code,
         "country": "United States",
         "country_code": "US",
-        "zip": zip_code,
         "phone": phone
     }
 
