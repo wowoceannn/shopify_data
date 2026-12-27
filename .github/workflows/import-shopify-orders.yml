@@ -1,14 +1,18 @@
 name: Shopify 自动生成订单
 
 on:
-  workflow_dispatch:       # 目前阶段手动点击运行即可，需要定时再取消下面注释
-  #schedule:
-    # 以下均为 UTC 时间（对应北京时间 = UTC + 8 小时）
-    #- cron: '40 7 * * *'   # 第1次：北京时间 15:40 (UTC 07:40)
-   # - cron: '10 9 * * *'   # 第2次：北京时间 17:10 (UTC 09:10)
-  #  - cron: '40 10 * * *'  # 第3次：北京时间 18:40 (UTC 10:40)
-  #  - cron: '10 12 * * *'  # 第4次：北京时间 20:10 (UTC 12:10)
-  #  - cron: '40 13 * * *'  # 第5次：北京时间 21:40 (UTC 13:40)
+  workflow_dispatch:       # 保留手动触发，方便随时测试
+  schedule:
+    - cron: '10 23 * * *'  # 第1次：23:10
+      timezone: 'Asia/Shanghai'
+    - cron: '40 0 * * *'   # 第2次：00:40
+      timezone: 'Asia/Shanghai'
+    - cron: '10 2 * * *'   # 第3次：02:10
+      timezone: 'Asia/Shanghai'
+    - cron: '40 3 * * *'   # 第4次：03:40
+      timezone: 'Asia/Shanghai'
+    - cron: '10 5 * * *'   # 第5次：05:10
+      timezone: 'Asia/Shanghai'
 
 jobs:
   generate-orders:
