@@ -9,7 +9,7 @@ on:
 jobs:
   generate-orders:
     runs-on: ubuntu-latest
-    timeout-minutes: 240   # 防止触发多次限流导致无限挂起
+    timeout-minutes: 60   # 防止触发多次限流导致无限挂起
 
     steps:
       - name: 拉取代码
